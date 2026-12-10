@@ -1,0 +1,3 @@
+@extends('layouts.app')
+@section('title','Choose a new password')
+@section('content')<section class="shell narrow section-space"><div class="panel"><h1>Choose a new password</h1><form method="POST" action="{{ route('password.update') }}" class="form-stack">@csrf<input type="hidden" name="token" value="{{ $token }}"><label>Email address<input type="email" name="email" value="{{ old('email',$email) }}" required></label><label>New password<input type="password" name="password" minlength="12" required></label><label>Confirm password<input type="password" name="password_confirmation" minlength="12" required></label><button class="button primary">Reset password</button></form></div></section>@endsection
